@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Hunter x Mentalist: Nossos 3 Meses ❤️</title>
+  <title>Exame Hunter dos nossos 3 meses ❤️</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,17 +13,24 @@
       theme: {
         extend: {
           colors: {
-            hxh: {
-              gold: '#F59E0B',
-              aura: '#10B981',
-              dark: '#0F172A',
-              card: '#1E293B',
-              accent: '#EC4899',
+            love: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337',
+              950: '#4c0519',
+              dark: '#1a060f',
+              card: '#240a15'
             },
-            mentalist: {
-              red: '#DC2626',
-              tea: '#D97706',
-              crimson: '#991B1B'
+            hxh: {
+              gold: '#FBBF24',
+              aura: '#FB7185',
             }
           },
           fontFamily: {
@@ -39,47 +46,43 @@
   <!-- Google Fonts & FontAwesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Dancing+Script:wght@700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Canvas Confetti Library -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
-    /* Nen Aura & Glow Animations */
-    @keyframes nenAura {
-      0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.3), inset 0 0 15px rgba(16, 185, 129, 0.15); }
-      50% { box-shadow: 0 0 30px rgba(236, 72, 153, 0.5), inset 0 0 20px rgba(236, 72, 153, 0.25); }
+    /* Aura do Amor & Nen */
+    @keyframes romanticAura {
+      0%, 100% { 
+        box-shadow: 0 0 20px rgba(244, 63, 94, 0.35), inset 0 0 15px rgba(251, 113, 133, 0.2); 
+        border-color: rgba(244, 63, 94, 0.5);
+      }
+      50% { 
+        box-shadow: 0 0 35px rgba(225, 29, 72, 0.6), inset 0 0 25px rgba(251, 191, 36, 0.25); 
+        border-color: rgba(251, 191, 36, 0.6);
+      }
     }
 
-    @keyframes floatParticle {
-      0% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
-      50% { transform: translateY(-12px) rotate(180deg); opacity: 1; }
-      100% { transform: translateY(0px) rotate(360deg); opacity: 0.7; }
-    }
-
-    @keyframes pulseRedJohn {
-      0%, 100% { opacity: 0.15; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(1.05); }
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
     }
 
     .nen-card {
-      animation: nenAura 4s infinite ease-in-out;
+      animation: romanticAura 4s infinite ease-in-out;
     }
 
-    .floating {
-      animation: floatParticle 6s ease-in-out infinite;
+    .heart-pulse {
+      animation: pulseHeart 1.8s infinite ease-in-out;
     }
 
-    .red-john-watermark {
-      animation: pulseRedJohn 5s infinite ease-in-out;
-    }
-
-    /* Polaroids Responsivas */
+    /* Polaroids com bordas brancas e sombra de amor */
     .polaroid {
       background: #ffffff;
       padding: 8px 8px 24px 8px;
-      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 15px rgba(244, 63, 94, 0.15);
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     @media (min-width: 640px) {
@@ -90,55 +93,60 @@
     .polaroid:hover {
       transform: scale(1.04) rotate(0deg) !important;
       z-index: 30;
-      box-shadow: 0 20px 35px -5px rgba(236, 72, 153, 0.4);
+      box-shadow: 0 20px 35px -5px rgba(244, 63, 94, 0.5);
     }
 
-    /* Scroll Reveal para "Eu te amo" */
+    /* Scroll Reveal para a lista de Eu Te Amo */
     .reveal-item {
       opacity: 0;
-      transform: translateY(30px) scale(0.95);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(25px) scale(0.96);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal-item.revealed {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
 
-    /* Scrollbar */
+    /* Scrollbar estilizada em tons de rosa */
     ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #ec4899; }
+    ::-webkit-scrollbar-track { background: #1a060f; }
+    ::-webkit-scrollbar-thumb { background: #881337; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f43f5e; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen overflow-x-hidden selection:bg-rose-500 selection:text-white relative">
+<body class="bg-[#14040b] text-rose-50 font-sans min-h-screen overflow-x-hidden selection:bg-rose-500 selection:text-white relative">
 
-  <!-- Background Aura Particles -->
-  <div class="fixed inset-0 pointer-events-none z-0 opacity-30">
-    <div class="absolute top-1/4 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-emerald-500/20 rounded-full blur-3xl floating"></div>
-    <div class="absolute bottom-1/4 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-rose-500/20 rounded-full blur-3xl floating" style="animation-delay: -3s;"></div>
-    <!-- Red John Subtle Easter Egg -->
-    <div class="absolute top-8 right-6 text-rose-900/15 text-7xl sm:text-9xl font-bold select-none red-john-watermark">
+  <!-- Canvas de Corações Flutuantes Interativos -->
+  <canvas id="hearts-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Brilhos de Fundo Românticos -->
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-40">
+    <div class="absolute top-1/4 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-rose-600/25 rounded-full blur-3xl animate-pulse"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-pink-600/20 rounded-full blur-3xl animate-pulse" style="animation-delay: -2s;"></div>
+    <!-- Red John Subtle Smile Easter Egg -->
+    <div class="absolute top-8 right-6 text-rose-800/15 text-7xl sm:text-9xl font-bold select-none">
       :- )
     </div>
   </div>
 
   <!-- Header -->
-  <header class="relative z-20 border-b border-slate-800 bg-slate-900/90 backdrop-blur-md px-3 sm:px-4 py-3 sticky top-0">
+  <header class="relative z-20 border-b border-rose-900/40 bg-[#1e0712]/90 backdrop-blur-md px-3 sm:px-4 py-3 sticky top-0 shadow-lg shadow-rose-950/40">
     <div class="max-w-4xl mx-auto flex items-center justify-between">
-      <!-- Badge Hunter -->
+      <!-- Badge Hunter Romântico -->
       <div class="flex items-center space-x-2.5">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center font-cinzel font-black text-slate-950 text-lg sm:text-xl shadow-lg shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-amber-400 via-rose-500 to-pink-500 flex items-center justify-center font-cinzel font-black text-slate-950 text-lg sm:text-xl shadow-lg shadow-rose-500/30 shrink-0">
           H
         </div>
         <div>
-          <h1 class="font-cinzel text-xs sm:text-sm md:text-base font-bold text-amber-400 tracking-wider leading-tight">HUNTER & MENTALIST</h1>
-          <p class="text-[10px] sm:text-xs text-slate-400">Classificação: <span class="text-emerald-400 font-semibold">Especialista</span></p>
+          <h1 class="font-cinzel text-xs sm:text-sm md:text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-200 to-pink-300 tracking-wider leading-tight">
+            EXAME HUNTER DOS NOSSOS 3 MESES
+          </h1>
+          <p class="text-[10px] sm:text-xs text-rose-300/70">Classificação: <span class="text-amber-300 font-semibold">Especialista em Amar Você</span></p>
         </div>
       </div>
 
       <!-- Mentalist Tea Trigger -->
-      <button onclick="triggerTeaEasterEgg()" class="relative group p-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition border border-amber-500/30 text-amber-400 flex items-center space-x-1.5" title="Tomar um chá com Patrick Jane...">
+      <button onclick="triggerTeaEasterEgg()" class="relative group p-2 rounded-xl bg-rose-950/80 hover:bg-rose-900/90 active:scale-95 transition border border-rose-500/40 text-amber-300 flex items-center space-x-1.5 shadow-md" title="Tomar um chá com Patrick Jane...">
         <i class="fa-solid fa-mug-hot text-base group-hover:rotate-12 transition-transform"></i>
         <span class="text-xs font-mono hidden xs:inline sm:inline">Chá Jane</span>
       </button>
@@ -148,36 +156,37 @@
   <!-- Main Content -->
   <main class="relative z-10 max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
 
-    <!-- SCREEN 1: START -->
+    <!-- SCREEN 1: START SCREEN -->
     <section id="start-screen" class="text-center space-y-6">
-      <div class="inline-block w-full p-0.5 sm:p-1 rounded-2xl bg-gradient-to-r from-amber-500 via-rose-500 to-emerald-500 shadow-2xl">
-        <div class="bg-slate-900 rounded-xl p-5 sm:p-10 space-y-5 max-w-xl mx-auto border border-slate-800">
-          <div class="flex justify-center space-x-4 text-2xl sm:text-3xl text-amber-400">
-            <i class="fa-solid fa-brain animate-pulse"></i>
-            <i class="fa-solid fa-heart text-rose-500"></i>
-            <i class="fa-solid fa-gem text-emerald-400"></i>
+      <div class="inline-block w-full p-0.5 sm:p-1 rounded-3xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 shadow-2xl shadow-rose-950/60">
+        <div class="bg-[#1a060f]/95 rounded-[22px] p-5 sm:p-10 space-y-5 max-w-xl mx-auto border border-rose-500/30">
+          
+          <div class="flex justify-center space-x-3 text-3xl sm:text-4xl text-rose-500 heart-pulse">
+            <span>❤️</span>
+            <span class="text-2xl">✨</span>
+            <span>💖</span>
           </div>
 
-          <h2 class="font-cinzel text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-300 to-emerald-200 leading-tight">
-            Exame dos 3 Meses
+          <h2 class="font-cinzel text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-pink-300 to-amber-200 leading-tight">
+            Exame Hunter dos nossos 3 meses
           </h2>
 
-          <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+          <p class="text-rose-200/90 text-xs sm:text-base leading-relaxed">
             Bem-vinda ao teste de dedução mental e sintonia de Nen! <br class="hidden sm:inline">
-            Patrick Jane e a Associação Hunter prepararam <strong class="text-rose-400">3 Níveis</strong> para testar a nossa história.
+            Patrick Jane e a Associação Hunter prepararam <strong class="text-rose-400">3 Níveis Especiais</strong> para comemorar nossos 3 meses.
           </p>
 
           <!-- Status Info -->
-          <div class="grid grid-cols-2 gap-2 sm:gap-3 text-left bg-slate-950/70 p-3 sm:p-4 rounded-lg border border-slate-800 text-[11px] sm:text-xs text-slate-400 font-mono">
-            <div><span class="text-amber-400">Nen:</span> Leitura de Memórias</div>
-            <div><span class="text-rose-400">Mentalismo:</span> 100% Sintonizado</div>
-            <div><span class="text-emerald-400">Fases:</span> 3 Níveis</div>
-            <div><span class="text-purple-400">Início:</span> 25/05 às 11:20</div>
+          <div class="grid grid-cols-2 gap-2 sm:gap-3 text-left bg-black/40 p-3.5 sm:p-4 rounded-xl border border-rose-500/20 text-[11px] sm:text-xs text-rose-300/80 font-mono">
+            <div><span class="text-amber-300">Nen:</span> Memórias de Amor</div>
+            <div><span class="text-pink-400">Mentalismo:</span> 100% Sintonizado</div>
+            <div><span class="text-rose-400">Fases:</span> 3 Níveis</div>
+            <div><span class="text-amber-300">Início:</span> 25/05 às 11:20</div>
           </div>
 
-          <button onclick="startGame()" class="w-full py-3.5 sm:py-4 px-6 bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 active:scale-[0.98] text-white font-cinzel font-bold text-base sm:text-lg rounded-xl shadow-lg shadow-rose-600/30 transition duration-150 flex items-center justify-center space-x-2">
-            <span>Iniciar o Teste</span>
-            <i class="fa-solid fa-play text-xs"></i>
+          <button onclick="startGame()" class="w-full py-4 px-6 bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 hover:from-rose-500 hover:to-pink-500 active:scale-[0.98] text-white font-cinzel font-bold text-base sm:text-lg rounded-2xl shadow-xl shadow-rose-600/40 transition duration-150 flex items-center justify-center space-x-2">
+            <span>Começar o Teste</span>
+            <i class="fa-solid fa-heart text-sm text-pink-200 animate-pulse"></i>
           </button>
         </div>
       </div>
@@ -187,39 +196,39 @@
     <section id="game-screen" class="hidden space-y-4 sm:space-y-6">
       
       <!-- Progress Bar & Levels -->
-      <div class="bg-slate-900/90 backdrop-blur p-3.5 sm:p-4 rounded-xl border border-slate-800 space-y-2.5">
+      <div class="bg-[#1e0712]/90 backdrop-blur p-3.5 sm:p-4 rounded-2xl border border-rose-500/30 space-y-2.5 shadow-lg">
         <div class="flex justify-between items-center text-[11px] sm:text-xs font-mono">
-          <span id="level-badge" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold">
+          <span id="level-badge" class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">
             LEVEL 1
           </span>
-          <span id="nen-type-display" class="text-amber-400 flex items-center">
-            <i class="fa-solid fa-sparkles mr-1"></i> Nen Ativo
+          <span id="nen-type-display" class="text-amber-300 flex items-center">
+            <i class="fa-solid fa-sparkles mr-1"></i> Aura do Amor Ativa
           </span>
         </div>
 
         <!-- Orbs Progress -->
         <div class="flex items-center justify-between px-1 pt-1">
-          <div id="orb-1" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-amber-500 bg-amber-500 text-slate-950 flex items-center justify-center text-xs font-bold transition-all">1</div>
-          <div class="flex-1 h-1 bg-slate-800 mx-2 rounded-full overflow-hidden">
-            <div id="bar-1" class="h-full bg-amber-500 w-0 transition-all duration-500"></div>
+          <div id="orb-1" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-rose-500 bg-rose-500 text-white flex items-center justify-center text-xs font-bold transition-all shadow-md shadow-rose-500/40">1</div>
+          <div class="flex-1 h-1.5 bg-rose-950 mx-2 rounded-full overflow-hidden">
+            <div id="bar-1" class="h-full bg-gradient-to-r from-rose-500 to-pink-500 w-0 transition-all duration-500"></div>
           </div>
-          <div id="orb-2" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-slate-700 bg-slate-800 text-slate-500 flex items-center justify-center text-xs font-bold transition-all">2</div>
-          <div class="flex-1 h-1 bg-slate-800 mx-2 rounded-full overflow-hidden">
-            <div id="bar-2" class="h-full bg-amber-500 w-0 transition-all duration-500"></div>
+          <div id="orb-2" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-rose-900 bg-rose-950 text-rose-400 flex items-center justify-center text-xs font-bold transition-all">2</div>
+          <div class="flex-1 h-1.5 bg-rose-950 mx-2 rounded-full overflow-hidden">
+            <div id="bar-2" class="h-full bg-gradient-to-r from-rose-500 to-pink-500 w-0 transition-all duration-500"></div>
           </div>
-          <div id="orb-3" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-slate-700 bg-slate-800 text-slate-500 flex items-center justify-center text-xs font-bold transition-all">3</div>
+          <div id="orb-3" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-rose-900 bg-rose-950 text-rose-400 flex items-center justify-center text-xs font-bold transition-all">3</div>
         </div>
       </div>
 
       <!-- Question Card -->
-      <div id="question-card" class="bg-slate-900 p-4 sm:p-8 rounded-2xl border-2 border-slate-800 nen-card relative overflow-hidden">
+      <div id="question-card" class="bg-[#1f0713] p-5 sm:p-8 rounded-3xl border-2 border-rose-500/30 nen-card relative overflow-hidden shadow-2xl">
         
-        <div class="flex items-center space-x-2 text-[11px] sm:text-xs text-amber-400 font-mono mb-3">
-          <i class="fa-solid fa-magnifying-glass text-rose-400"></i>
+        <div class="flex items-center space-x-2 text-[11px] sm:text-xs text-amber-300 font-mono mb-3">
+          <i class="fa-solid fa-heart text-rose-400"></i>
           <span id="question-subtitle">Dedução nº 01</span>
         </div>
 
-        <h3 id="question-title" class="text-lg sm:text-2xl font-bold text-slate-100 mb-5 font-cinzel leading-snug">
+        <h3 id="question-title" class="text-lg sm:text-2xl font-bold text-rose-100 mb-5 font-cinzel leading-snug">
           Carregando Pergunta...
         </h3>
 
@@ -232,23 +241,23 @@
     </section>
 
     <!-- MODAL DE TRANSIÇÃO COM FOTOS DESBLOQUEADAS -->
-    <div id="level-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
-      <div class="bg-slate-900 border border-amber-500/30 p-5 sm:p-6 rounded-2xl max-w-sm sm:max-w-md w-full text-center space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div id="level-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
+      <div class="bg-[#220816] border border-rose-500/40 p-5 sm:p-6 rounded-3xl max-w-sm sm:max-w-md w-full text-center space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
         
-        <div class="w-12 h-12 sm:w-14 sm:h-14 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center text-xl sm:text-2xl mx-auto shadow-inner">
-          <i class="fa-solid fa-circle-check"></i>
+        <div class="w-14 h-14 bg-rose-500/20 border border-rose-500/40 text-rose-400 rounded-full flex items-center justify-center text-2xl mx-auto shadow-inner heart-pulse">
+          ❤️
         </div>
 
         <div>
-          <span class="text-[10px] sm:text-xs font-mono text-amber-400 uppercase tracking-widest">Nível Concluído!</span>
-          <h3 class="text-xl sm:text-2xl font-cinzel font-bold text-slate-100 mt-0.5">Dedução Perfeita!</h3>
-          <p id="modal-desc" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
+          <span class="text-[10px] sm:text-xs font-mono text-amber-300 uppercase tracking-widest">Nível Concluído!</span>
+          <h3 class="text-xl sm:text-2xl font-cinzel font-bold text-rose-100 mt-0.5">Dedução Perfeita!</h3>
+          <p id="modal-desc" class="text-xs sm:text-sm text-rose-200/90 mt-1.5 leading-relaxed"></p>
         </div>
 
         <!-- Unlocked Photos -->
         <div id="modal-photos" class="grid grid-cols-2 gap-2 sm:gap-3 pt-1"></div>
 
-        <button onclick="nextLevel()" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-[0.98] text-white font-bold rounded-xl transition shadow-lg shadow-emerald-600/20 font-cinzel text-xs sm:text-sm">
+        <button onclick="nextLevel()" class="w-full py-3.5 bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 hover:from-rose-500 hover:to-pink-500 active:scale-[0.98] text-white font-bold rounded-2xl transition shadow-lg shadow-rose-600/30 font-cinzel text-xs sm:text-sm">
           Avançar para a Próxima Fase →
         </button>
       </div>
@@ -259,71 +268,70 @@
       
       <!-- Victory Top Header -->
       <div class="text-center space-y-2 sm:space-y-3">
-        <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase">
-          🏆 Exame Concluído com Sucesso
+        <span class="px-3.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase inline-flex items-center space-x-1.5">
+          <span>🏆</span>
+          <span>Exame Concluído com Sucesso</span>
+          <span>❤️</span>
         </span>
-        <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold font-cinzel text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-300 to-emerald-300 leading-tight">
+        <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold font-cinzel text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-pink-300 to-amber-200 leading-tight">
           Licença Hunter de Namorados
         </h2>
-        <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
-          Você passou em todas as deduções com 100% de precisão!
+        <p class="text-xs sm:text-sm text-rose-300/80 max-w-md mx-auto">
+          Você passou em todas as deduções com 100% de sintonia e amor!
         </p>
       </div>
 
       <!-- HUNTER LICENSE CARD -->
-      <div class="bg-gradient-to-br from-amber-500/20 via-slate-900 to-rose-500/20 p-0.5 sm:p-1 rounded-2xl shadow-2xl border border-amber-500/40">
-        <div class="bg-slate-900/90 rounded-xl p-4 sm:p-6 space-y-3 sm:space-y-4">
+      <div class="bg-gradient-to-br from-amber-400/30 via-rose-900/40 to-pink-500/30 p-0.5 sm:p-1 rounded-3xl shadow-2xl border border-rose-500/40">
+        <div class="bg-[#1f0714]/95 rounded-[22px] p-4 sm:p-6 space-y-3 sm:space-y-4">
           
-          <div class="flex justify-between items-start border-b border-slate-800 pb-2.5">
+          <div class="flex justify-between items-start border-b border-rose-900/50 pb-2.5">
             <div>
-              <p class="text-[9px] sm:text-[10px] font-mono text-amber-400 uppercase tracking-widest">Associação de Namoro • 2026</p>
-              <h3 class="font-cinzel text-base sm:text-xl font-bold text-slate-100">CASAL DE ESPECIALISTAS</h3>
+              <p class="text-[9px] sm:text-[10px] font-mono text-amber-300 uppercase tracking-widest">Associação de Namoro • 2026</p>
+              <h3 class="font-cinzel text-base sm:text-xl font-bold text-rose-100">CASAL DE ESPECIALISTAS</h3>
             </div>
-            <span class="text-[10px] sm:text-xs font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30 font-bold shrink-0">
+            <span class="text-[10px] sm:text-xs font-mono bg-rose-500/20 text-rose-300 px-2.5 py-0.5 rounded-full border border-rose-500/40 font-bold shrink-0">
               RANK 3 MESES
             </span>
           </div>
 
           <!-- Live Timer -->
-          <div class="bg-slate-950/80 p-3 sm:p-4 rounded-lg border border-slate-800 text-center space-y-0.5">
-            <p class="text-[10px] sm:text-xs text-slate-400 font-mono">Tempo Oficial Juntos (desde 25/05 às 11:20):</p>
-            <p id="live-timer" class="font-mono text-base sm:text-xl text-rose-400 font-bold tracking-wider"></p>
+          <div class="bg-black/50 p-3 sm:p-4 rounded-xl border border-rose-500/30 text-center space-y-0.5">
+            <p class="text-[10px] sm:text-xs text-rose-300/70 font-mono">Tempo Oficial Juntos (desde 25/05 às 11:20):</p>
+            <p id="live-timer" class="font-mono text-base sm:text-xl text-pink-400 font-bold tracking-wider"></p>
           </div>
 
           <!-- Stats Grid -->
           <div class="grid grid-cols-3 gap-1.5 sm:gap-2 text-center text-xs font-mono">
-            <div class="bg-slate-800/50 p-2 rounded border border-slate-700/50">
-              <span class="block text-amber-400 font-bold text-xs sm:text-sm">3 Meses</span>
-              <span class="text-[9px] sm:text-[10px] text-slate-400">Oficiais</span>
+            <div class="bg-rose-950/40 p-2 rounded-xl border border-rose-900/40">
+              <span class="block text-amber-300 font-bold text-xs sm:text-sm">3 Meses</span>
+              <span class="text-[9px] sm:text-[10px] text-rose-300/70">Juntinhos</span>
             </div>
-            <div class="bg-slate-800/50 p-2 rounded border border-slate-700/50">
-              <span class="block text-rose-400 font-bold text-xs sm:text-sm">100%</span>
-              <span class="text-[9px] sm:text-[10px] text-slate-400">Sintonia</span>
+            <div class="bg-rose-950/40 p-2 rounded-xl border border-rose-900/40">
+              <span class="block text-pink-400 font-bold text-xs sm:text-sm">100%</span>
+              <span class="text-[9px] sm:text-[10px] text-rose-300/70">Sintonia</span>
             </div>
-            <div class="bg-slate-800/50 p-2 rounded border border-slate-700/50">
-              <span class="block text-emerald-400 font-bold text-xs sm:text-sm">Infinito</span>
-              <span class="text-[9px] sm:text-[10px] text-slate-400">Amor</span>
+            <div class="bg-rose-950/40 p-2 rounded-xl border border-rose-900/40">
+              <span class="block text-rose-400 font-bold text-xs sm:text-sm">Infinito</span>
+              <span class="text-[9px] sm:text-[10px] text-rose-300/70">Amor</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- CARTA DE AMOR -->
-      <div class="bg-amber-950/20 border border-amber-500/30 p-5 sm:p-7 rounded-2xl relative shadow-xl space-y-3">
-        <div class="flex items-center space-x-2 text-amber-400 border-b border-amber-500/20 pb-2.5">
-          <i class="fa-solid fa-envelope-open-text text-lg"></i>
+      <!-- CARTA DE AMOR (TEXTO ATUALIZADO) -->
+      <div class="bg-gradient-to-br from-rose-950/50 via-[#270a1a]/70 to-pink-950/40 border border-rose-500/40 p-5 sm:p-8 rounded-3xl relative shadow-xl space-y-3.5">
+        <div class="flex items-center space-x-2 text-rose-300 border-b border-rose-800/40 pb-2.5">
+          <i class="fa-solid fa-envelope-open-text text-lg text-rose-400"></i>
           <h3 class="font-cinzel text-base sm:text-lg font-bold">Carta Secreta de 3 Meses</h3>
         </div>
-        <div class="text-slate-200 text-xs sm:text-base leading-relaxed space-y-2.5 font-sans">
-          <p class="font-romantic text-xl sm:text-2xl text-amber-300">Meu amor,</p>
-          <p>
-            Se o Patrick Jane usasse todo o mentalismo dele, ele concluiria em segundos o que eu já sei desde aquele dia 25/05 às 11:20: estar com você é a melhor coisa que me aconteceu.
+        <div class="text-rose-100 text-xs sm:text-base leading-relaxed space-y-3 font-sans">
+          <p class="font-romantic text-2xl sm:text-3xl text-pink-300">Meu amor,</p>
+          <p class="text-rose-100/90 leading-relaxed">
+            Três meses passaram voando, desde o nosso primeiro beijo, os dias que passamos juntos, as dormidinhas agarrados, e tudo que a gente fez junto desde então. Obrigado por me fazer feliz todos os dias meu amor!
           </p>
-          <p>
-            Três meses se passaram voando — desde o nosso inesquecível primeiro beijo na Leitura do Shopping, o mangá de Hunter x Hunter até todas as nossas noites de comidinha gostosa e filmes. Obrigado por cada sorriso e por me fazer tão feliz todos os dias.
-          </p>
-          <p class="text-right font-romantic text-xl sm:text-2xl text-rose-400 pt-1">
-            — Te amo muito! ❤️
+          <p class="text-right font-romantic text-2xl sm:text-3xl text-rose-400 pt-1">
+            — Te amo infinito! ❤️
           </p>
         </div>
       </div>
@@ -331,11 +339,11 @@
       <!-- POLAROID GALLERY -->
       <div class="space-y-3 sm:space-y-4">
         <div class="flex justify-between items-center px-1">
-          <h3 class="font-cinzel text-base sm:text-xl font-bold text-slate-100 flex items-center space-x-2">
+          <h3 class="font-cinzel text-base sm:text-xl font-bold text-rose-100 flex items-center space-x-2">
             <i class="fa-solid fa-images text-rose-400"></i>
             <span>Nossas Memórias</span>
           </h3>
-          <span class="text-[10px] sm:text-xs text-slate-400 font-mono">10 Fotos Especiais</span>
+          <span class="text-[10px] sm:text-xs text-rose-300/70 font-mono">10 Fotos Especiais</span>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4" id="polaroid-gallery"></div>
@@ -344,13 +352,13 @@
       <!-- SECTION: "EU TE AMO" EM TODAS AS LÍNGUAS (PROGRESSIVE SCROLL REVEAL) -->
       <section class="pt-8 space-y-6">
         <div class="text-center space-y-2">
-          <span class="inline-block px-3 py-1 bg-rose-500/10 border border-rose-500/20 rounded-full text-rose-300 text-[10px] sm:text-xs font-mono uppercase tracking-widest animate-pulse">
+          <span class="inline-block px-3.5 py-1 bg-rose-500/20 border border-rose-500/30 rounded-full text-rose-300 text-[10px] sm:text-xs font-mono uppercase tracking-widest animate-pulse">
             ❤️ Do Brasil até os Confins do Mundo
           </span>
-          <h3 class="font-cinzel text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-pink-300 to-amber-200">
+          <h3 class="font-cinzel text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-pink-300 to-amber-200">
             Eu Te Amo em Todas as Línguas
           </h3>
-          <p class="text-xs text-slate-400 max-w-sm mx-auto">
+          <p class="text-xs text-rose-300/70 max-w-sm mx-auto">
             Role para baixo para ver nosso amor ultrapassar todas as fronteiras do planeta...
           </p>
           <div class="text-rose-400 text-sm animate-bounce pt-1">
@@ -363,13 +371,13 @@
 
         <!-- Final Infinite Love Message -->
         <div class="text-center py-10 space-y-3 reveal-item">
-          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-400 text-2xl shadow-lg">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-400 text-2xl shadow-lg heart-pulse">
             ♾️
           </div>
-          <p class="font-romantic text-3xl sm:text-4xl text-rose-300 font-bold">
+          <p class="font-romantic text-3xl sm:text-4xl text-pink-300 font-bold">
             E em qualquer outro universo, eu te amaria de novo.
           </p>
-          <p class="text-[11px] sm:text-xs text-slate-500 font-mono">
+          <p class="text-[11px] sm:text-xs text-rose-400/60 font-mono">
             Felizes 3 meses de namoro, meu amor! ❤️
           </p>
         </div>
@@ -383,7 +391,6 @@
     /* =========================================================
        1. DATA STORAGE & EXACT START DATE
        ========================================================= */
-    // Exatamente: 25 de Maio de 2026 às 11:20:00 (Mês 4 = Maio no JS)
     const startDate = new Date(2026, 4, 25, 11, 20, 0);
 
     const userPhotos = [
@@ -480,7 +487,66 @@
     let currentLevelIndex = 0;
 
     /* =========================================================
-       2. WEB AUDIO SYNTHESIZER
+       2. BACKGROUND FLOATING HEARTS CANVAS
+       ========================================================= */
+    const canvas = document.getElementById('hearts-canvas');
+    const ctx = canvas.getContext('2d');
+    let hearts = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class FloatingHeart {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * canvas.height;
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + 20;
+        this.size = Math.random() * 14 + 10;
+        this.speedY = Math.random() * 0.8 + 0.4;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.opacity = Math.random() * 0.5 + 0.2;
+        this.color = Math.random() > 0.4 ? '#f43f5e' : '#fb7185';
+      }
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX;
+        if (this.y < -30) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = this.color;
+        ctx.font = `${this.size}px serif`;
+        ctx.fillText('❤️', this.x, this.y);
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 22; i++) {
+      hearts.push(new FloatingHeart());
+    }
+
+    function animateHearts() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hearts.forEach(h => {
+        h.update();
+        h.draw();
+      });
+      requestAnimationFrame(animateHearts);
+    }
+    animateHearts();
+
+    /* =========================================================
+       3. WEB AUDIO SYNTHESIZER
        ========================================================= */
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -511,7 +577,7 @@
     }
 
     /* =========================================================
-       3. EXACT LIVE TIMER (WITH COUNTDOWN SUPPORT)
+       4. EXACT LIVE TIMER
        ========================================================= */
     function updateLiveTimer() {
       const now = new Date();
@@ -538,7 +604,7 @@
     updateLiveTimer();
 
     /* =========================================================
-       4. GAMEPLAY FLOW
+       5. GAMEPLAY FLOW
        ========================================================= */
     function startGame() {
       playAudioTone(440, 'sine', 0.2);
@@ -557,9 +623,9 @@
       for (let i = 1; i <= 3; i++) {
         const orb = document.getElementById(`orb-${i}`);
         if (i <= q.level) {
-          orb.className = "w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-amber-500 bg-amber-500 text-slate-950 flex items-center justify-center text-xs font-bold shadow-md shadow-amber-500/30";
+          orb.className = "w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-rose-500 bg-rose-500 text-white flex items-center justify-center text-xs font-bold shadow-md shadow-rose-500/40";
         } else {
-          orb.className = "w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-slate-700 bg-slate-800 text-slate-500 flex items-center justify-center text-xs font-bold";
+          orb.className = "w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-rose-900 bg-rose-950 text-rose-400 flex items-center justify-center text-xs font-bold";
         }
       }
 
@@ -573,12 +639,12 @@
 
       q.options.forEach((optText, index) => {
         const btn = document.createElement('button');
-        btn.className = "w-full text-left p-3.5 sm:p-4 rounded-xl bg-slate-800/90 border border-slate-700/80 hover:border-amber-500/60 active:scale-[0.98] transition flex items-center justify-between group";
+        btn.className = "w-full text-left p-3.5 sm:p-4 rounded-2xl bg-[#2a0c1d]/90 border border-rose-900/60 hover:border-rose-500 active:scale-[0.98] transition flex items-center justify-between group shadow-md";
         btn.innerHTML = `
-          <span class="text-xs sm:text-base font-medium text-slate-200 group-hover:text-amber-300 transition-colors">
-            <span class="font-mono text-xs text-slate-500 mr-1.5">[${String.fromCharCode(65 + index)}]</span> ${optText}
+          <span class="text-xs sm:text-base font-medium text-rose-100 group-hover:text-pink-200 transition-colors">
+            <span class="font-mono text-xs text-rose-400/70 mr-1.5">[${String.fromCharCode(65 + index)}]</span> ${optText}
           </span>
-          <i class="fa-solid fa-chevron-right text-xs text-slate-600 group-hover:text-amber-400 group-hover:translate-x-1 transition-all"></i>
+          <i class="fa-solid fa-heart text-xs text-rose-900 group-hover:text-rose-400 group-hover:scale-125 transition-all"></i>
         `;
         btn.onclick = () => handleAnswer(index, btn);
         optionsContainer.appendChild(btn);
@@ -592,9 +658,14 @@
 
       if (selectedIndex === q.correctIndex) {
         playSuccessChime();
-        buttonEl.className = "w-full text-left p-3.5 sm:p-4 rounded-xl bg-emerald-500/20 border-2 border-emerald-500 text-emerald-300 flex items-center justify-between";
+        buttonEl.className = "w-full text-left p-3.5 sm:p-4 rounded-2xl bg-rose-500/30 border-2 border-rose-400 text-pink-200 flex items-center justify-between shadow-lg";
         allButtons.forEach(b => b.disabled = true);
-        confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+        confetti({ 
+          particleCount: 50, 
+          spread: 70, 
+          origin: { y: 0.7 },
+          colors: ['#f43f5e', '#fb7185', '#fda4af', '#fde047']
+        });
 
         setTimeout(() => {
           showLevelModal(q);
@@ -602,9 +673,9 @@
 
       } else {
         playErrorBuzz();
-        buttonEl.className = "w-full text-left p-3.5 sm:p-4 rounded-xl bg-rose-500/20 border-2 border-rose-500 text-rose-300 flex items-center justify-between";
-        feedbackBox.className = "mt-3 p-2.5 rounded-lg bg-rose-900/30 border border-rose-500/40 text-rose-300 text-xs text-center animate-bounce";
-        feedbackBox.innerText = "Patrick Jane diz: 'Dedução incorreta! Conecte seu Nen e tente de novo...' 🕵️‍♂️";
+        buttonEl.className = "w-full text-left p-3.5 sm:p-4 rounded-2xl bg-red-950/40 border-2 border-red-500/80 text-rose-300 flex items-center justify-between";
+        feedbackBox.className = "mt-3 p-2.5 rounded-xl bg-red-950/60 border border-red-500/40 text-rose-200 text-xs text-center animate-bounce";
+        feedbackBox.innerText = "Patrick Jane diz: 'Dedução incorreta! Conecte seu coração e tente de novo...' 🕵️‍♂️❤️";
         feedbackBox.classList.remove('hidden');
       }
     }
@@ -618,10 +689,10 @@
       q.photosUnlocked.forEach(pIndex => {
         const photo = userPhotos[pIndex];
         const imgDiv = document.createElement('div');
-        imgDiv.className = "polaroid text-slate-900 text-left rounded shadow-md";
+        imgDiv.className = "polaroid text-slate-900 text-left rounded-lg shadow-md";
         imgDiv.innerHTML = `
           <img src="${photo.url}" alt="Foto" class="w-full h-20 sm:h-24 object-cover rounded-sm mb-1">
-          <p class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate">${photo.caption}</p>
+          <p class="text-[9px] sm:text-[10px] font-bold text-slate-800 truncate">${photo.caption}</p>
         `;
         photosContainer.appendChild(imgDiv);
       });
@@ -650,11 +721,11 @@
       gallery.innerHTML = '';
       userPhotos.forEach((photo) => {
         const card = document.createElement('div');
-        card.className = "polaroid text-slate-950 text-center rounded cursor-pointer";
+        card.className = "polaroid text-slate-950 text-center rounded-lg cursor-pointer";
         card.style.transform = `rotate(${photo.rotate})`;
         card.innerHTML = `
           <img src="${photo.url}" alt="${photo.caption}" class="w-full h-32 sm:h-44 object-cover rounded-sm mb-1.5">
-          <p class="font-romantic text-sm sm:text-base text-slate-800 font-bold leading-tight">${photo.caption}</p>
+          <p class="font-romantic text-sm sm:text-base text-slate-900 font-bold leading-tight">${photo.caption}</p>
         `;
         gallery.appendChild(card);
       });
@@ -665,7 +736,7 @@
     }
 
     /* =========================================================
-       5. "EU TE AMO" PROGRESSIVE SCROLL REVEAL
+       6. "EU TE AMO" PROGRESSIVE SCROLL REVEAL
        ========================================================= */
     function buildLanguagesList() {
       const container = document.getElementById('languages-container');
@@ -673,16 +744,16 @@
 
       loveLanguages.forEach((item, index) => {
         const row = document.createElement('div');
-        row.className = "reveal-item bg-slate-900/80 border border-slate-800 hover:border-rose-500/40 p-3 sm:p-3.5 rounded-xl backdrop-blur flex items-center justify-between transition-all duration-300 hover:scale-[1.01]";
+        row.className = "reveal-item bg-[#230918]/80 border border-rose-900/40 hover:border-rose-500/60 p-3 sm:p-3.5 rounded-2xl backdrop-blur flex items-center justify-between transition-all duration-300 hover:scale-[1.01] shadow-md";
         row.innerHTML = `
           <div class="flex items-center space-x-3">
             <span class="text-2xl sm:text-3xl leading-none select-none">${item.flag}</span>
             <div class="text-left">
-              <p class="text-slate-100 font-semibold text-xs sm:text-sm leading-tight">${item.text}</p>
-              <p class="text-[10px] text-slate-400 font-mono">${item.lang} • <span class="text-slate-500">${item.sub}</span></p>
+              <p class="text-rose-100 font-semibold text-xs sm:text-sm leading-tight">${item.text}</p>
+              <p class="text-[10px] text-rose-300/60 font-mono">${item.lang} • <span class="text-rose-400/50">${item.sub}</span></p>
             </div>
           </div>
-          <span class="text-xs text-rose-400/80 font-mono">#${(index + 1).toString().padStart(2, '0')}</span>
+          <span class="text-xs text-rose-400 font-mono">#${(index + 1).toString().padStart(2, '0')}</span>
         `;
         container.appendChild(row);
       });
@@ -706,22 +777,23 @@
     }
 
     /* =========================================================
-       6. EASTER EGGS
+       7. EASTER EGGS & HEARTS BURST
        ========================================================= */
     function triggerConfetti() {
       confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 }
+        particleCount: 90,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#f43f5e', '#fb7185', '#fda4af', '#fde047', '#ffffff']
       });
     }
 
     function triggerTeaEasterEgg() {
       playAudioTone(880, 'sine', 0.35);
       confetti({
-        particleCount: 25,
-        spread: 40,
-        colors: ['#D97706', '#F59E0B', '#EC4899']
+        particleCount: 30,
+        spread: 50,
+        colors: ['#f43f5e', '#fb7185', '#fde047']
       });
       alert("☕ Patrick Jane serve um chá e analisa:\n\n'Minhas observações confirmam: vocês foram feitos um para o outro!'");
     }
